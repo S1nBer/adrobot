@@ -41,7 +41,7 @@ class KeitaroClient:
             return None
         return resp.json()
 
-    # ---------- Справочники ----------
+    # Справочники
 
     async def list_domains(self) -> list[dict[str, Any]]:
         data = await self._request("GET", "/domains")
@@ -59,7 +59,7 @@ class KeitaroClient:
         data = await self._request("GET", "/offers")
         return data or []
 
-    # ---------- Кампании ----------
+    # Кампании
 
     async def get_campaign(self, campaign_id: int) -> dict[str, Any]:
         return await self._request("GET", f"/campaigns/{campaign_id}")
