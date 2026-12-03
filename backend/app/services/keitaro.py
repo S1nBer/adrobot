@@ -1,6 +1,9 @@
 from typing import Any
+import truststore
 
 import httpx
+
+truststore.inject_into_ssl()
 
 from app.core.config import settings
 
