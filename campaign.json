@@ -1,0 +1,9 @@
+﻿{
+  "name": "test_ivanov_probe",
+  "domain_id": 1813,
+  "group_id": 10332,
+  "source_id": 836,
+  "type": "position",
+  "cost_type": "CPC",
+  "cost_value": 0
+}
