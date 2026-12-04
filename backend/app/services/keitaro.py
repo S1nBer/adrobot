@@ -1,9 +1,6 @@
 from typing import Any
-import truststore
 
 import httpx
-
-truststore.inject_into_ssl()
 
 from app.core.config import settings
 
@@ -55,7 +52,7 @@ class KeitaroClient:
         return data or []
 
     async def list_sources(self) -> list[dict[str, Any]]:
-        data = await self._request("GET", "/sources")
+        data = await self._request("GET", "/traffic_sources")
         return data or []
 
     async def list_offers(self) -> list[dict[str, Any]]:
@@ -75,6 +72,24 @@ class KeitaroClient:
 
     async def delete_campaign(self, campaign_id: int) -> None:
         await self._request("DELETE", f"/campaigns/{campaign_id}")
+
+    # Потоки
+
+    async def create_stream(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return await self._request("POST", "/streams", json=payload)
+
+    async def list_streams(self, campaign_id: int) -> list[dict[str, Any]]:
+        data = await self._request("GET", f"/campaigns/{campaign_id}/streams")
+        return data or []
+
+    async def get_stream(self, stream_id: int) -> dict[str, Any]:
+        return await self._request("GET", f"/streams/{stream_id}")
+
+    async def update_stream(self, stream_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        return await self._request("PUT", f"/streams/{stream_id}", json=payload)
+
+    async def delete_stream(self, stream_id: int) -> None:
+        await self._request("DELETE", f"/streams/{stream_id}")
 
 
 keitaro = KeitaroClient(settings.KEITARO_URL, settings.KEITARO_API_KEY)

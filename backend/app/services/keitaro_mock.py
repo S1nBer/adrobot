@@ -50,5 +50,22 @@ class MockKeitaroClient:
     async def close(self):
         pass
 
+    async def get_stream(self, stream_id: int) -> dict[str, Any]:
+        return self._streams.get(stream_id, {})
+
+    async def get_campaign(self, campaign_id: int) -> dict[str, Any]:
+        campaign = self._campaigns.get(campaign_id)
+        if not campaign:
+            return {}
+        
+        streams = await self.list_streams(campaign_id)
+        return {**campaign, "streams": streams}
+
+    async def update_stream(self, stream_id: int, payload: dict[str, Any]) -> dict[str, Any]:
+        if stream_id in self._streams:
+            self._streams[stream_id].update(payload)
+            return self._streams[stream_id]
+        return {}
+
 
 keitaro_mock = MockKeitaroClient()
